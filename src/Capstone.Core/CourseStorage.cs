@@ -57,7 +57,6 @@ public static class CourseStorage
             return new CourseStore();
         }
 
-    //missing file returns empty store, broken file sends InvalidDataException
         List<CourseRow>? rows;
         try
         {

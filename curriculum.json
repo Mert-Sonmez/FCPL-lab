@@ -1,0 +1,111 @@
+[
+  {
+    "Kind": "MandatoryCourse",
+    "Id": "CS101",
+    "DisplayName": "Programming Fundamentals",
+    "Credits": 6,
+    "AssessmentType": 0,
+    "Slot": {
+      "Day": 1,
+      "Start": "08:00:00",
+      "End": "10:00:00",
+      "Room": "A101"
+    },
+    "Semester": {
+      "Year": 1,
+      "Term": 1,
+      "TargetCredits": 30
+    },
+    "Prerequisites": [],
+    "Room": "A101",
+    "Capacity": null
+  },
+  {
+    "Kind": "MandatoryCourse",
+    "Id": "MATH101",
+    "DisplayName": "Calculus",
+    "Credits": 5,
+    "AssessmentType": 0,
+    "Slot": {
+      "Day": 1,
+      "Start": "10:00:00",
+      "End": "12:00:00",
+      "Room": "A102"
+    },
+    "Semester": {
+      "Year": 1,
+      "Term": 1,
+      "TargetCredits": 30
+    },
+    "Prerequisites": [],
+    "Room": "A102",
+    "Capacity": null
+  },
+  {
+    "Kind": "MandatoryCourse",
+    "Id": "CS201",
+    "DisplayName": "Data Structures",
+    "Credits": 6,
+    "AssessmentType": 0,
+    "Slot": {
+      "Day": 3,
+      "Start": "10:00:00",
+      "End": "12:00:00",
+      "Room": "B204"
+    },
+    "Semester": {
+      "Year": 2,
+      "Term": 1,
+      "TargetCredits": 30
+    },
+    "Prerequisites": [
+      "CS101"
+    ],
+    "Room": "B204",
+    "Capacity": null
+  },
+  {
+    "Kind": "MandatoryCourse",
+    "Id": "CS2323",
+    "DisplayName": "Database",
+    "Credits": 4,
+    "AssessmentType": 0,
+    "Slot": {
+      "Day": 2,
+      "Start": "10:00:00",
+      "End": "12:00:00",
+      "Room": "A202"
+    },
+    "Semester": {
+      "Year": 2,
+      "Term": 2,
+      "TargetCredits": 30
+    },
+    "Prerequisites": [],
+    "Room": "A202",
+    "Capacity": null
+  },
+  {
+    "Kind": "ElectiveCourse",
+    "Id": "CS310",
+    "DisplayName": "Web Engineering",
+    "Credits": 4,
+    "AssessmentType": 1,
+    "Slot": {
+      "Day": 5,
+      "Start": "14:00:00",
+      "End": "16:00:00",
+      "Room": "C301"
+    },
+    "Semester": {
+      "Year": 3,
+      "Term": 1,
+      "TargetCredits": 30
+    },
+    "Prerequisites": [
+      "CS101"
+    ],
+    "Room": null,
+    "Capacity": 35
+  }
+]

@@ -11,7 +11,6 @@ public class Lab08Wiring : ILab08Wiring
         typeof(MandatoryCourse),
         typeof(ElectiveCourse)
     };
-
     public IItemStore CreateStore() => new CourseStore();
     public IItem CreateSample(int seed) => CreateOfKind(0, seed);
     public IItem CreateOfKind(int kindIndex, int seed)

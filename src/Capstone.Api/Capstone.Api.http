@@ -1,0 +1,53 @@
+@host = http://localhost:5137
+@key = {{$dotenv CAPSTONE_KEY}}
+
+### 1. List all courses (200 OK)
+GET {{host}}/items
+
+### 2. Add without key (201 Unauthorized)
+POST {{host}}/items
+Content-Type: application/json
+
+{
+  "id": "CS401",
+  "displayName": "Distributed Systems",
+  "credits": 5,
+  "assessmentType": "Exam"
+}
+
+### 3. Add with key (201 Created)
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{
+  "id": "CS401",
+  "displayName": "Distributed Systems",
+  "credits": 5,
+  "assessmentType": "Exam"
+}
+
+### 4. Add duplicate ID (409 Conflict)
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{
+  "id": "CS401",
+  "displayName": "Duplicate Course",
+  "credits": 4,
+  "assessmentType": "Exam"
+}
+
+### 5. Get one course (200 OK)
+GET {{host}}/items/CS401
+
+### 6. Get unknown course (404 Not Found)
+GET {{host}}/items/NOPE
+
+### 7. Delete without key (401 Unauthorized)
+DELETE {{host}}/items/CS401
+
+### 8. Delete with key (204 No Content)
+DELETE {{host}}/items/CS401
+X-Api-Key: {{key}}
