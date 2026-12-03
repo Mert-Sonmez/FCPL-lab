@@ -90,3 +90,9 @@ The full rules are in the [course contract](https://github.com/x86bogdan/fcpl-20
 1. **Which classes changed:** I added `CatalogueViewModel.cs`, `RelayCommand.cs` (with `AsyncRelayCommand`), `Lab09Wiring.cs`, and the `Capstone.Ui` Avalonia project (`MainWindow.axaml`, `App.axaml.cs`).
 2. **What they do:** They bind the course list, search filter, semester filter, prerequisites details panel, add/delete actions, and async save to an Avalonia window using MVVM.
 3. **Where to see it working:** Run `dotnet run --project src/Capstone.Ui` to open the window, and check `src/Capstone.Core/ViewModels/CatalogueViewModel.cs` for the view model logic.
+
+### Lab 10 - Required Feature
+1. **Which classes changed:** I added the `Capstone.Api` project with `CatalogueApi.cs`, `ApiKey.cs`, `Lab10Wiring.cs`, `Program.cs`, and `Capstone.Api.http`.
+2. **What they do:** They expose four HTTP endpoints (`GET /items`, `GET /items/{id}`, `POST /items`, `DELETE /items/{id}`) backed by `IItemStore` via dependency injection and guard write operations with a configuration-only `X-Api-Key` filter.
+3. **Where to see it working:** Run `dotnet run --project src/Capstone.Api --launch-profile http` and send the requests in `src/Capstone.Api/Capstone.Api.http`.
+
