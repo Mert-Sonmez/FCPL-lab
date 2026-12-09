@@ -96,3 +96,7 @@ The full rules are in the [course contract](https://github.com/x86bogdan/fcpl-20
 2. **What they do:** They expose four HTTP endpoints (`GET /items`, `GET /items/{id}`, `POST /items`, `DELETE /items/{id}`) backed by `IItemStore` via dependency injection and guard write operations with a configuration-only `X-Api-Key` filter.
 3. **Where to see it working:** Run `dotnet run --project src/Capstone.Api --launch-profile http` and send the requests in `src/Capstone.Api/Capstone.Api.http`.
 
+### Lab 11 - Required Feature
+1. **Which classes changed:** I updated `Capstone.Core.csproj` and added `CourseRow.cs`, `CapstoneDb.cs`, `CapstoneDbFactory.cs`, `CourseDatabase.cs`, `Lab11Wiring.cs`, and the `InitialCreate` migration under `src/Capstone.Core/Data/Migrations/`.
+2. **What they do:** They persist courses and departments in a SQLite database using EF Core migrations with a one-to-many foreign key (`OnDelete(SetNull)`), so deleting a department keeps its courses in the store.
+3. **Where to see it working:** Inspect the generated schema and foreign key in `src/Capstone.Core/Data/Migrations/*_InitialCreate.cs`, see the store implementation in `src/Capstone.Core/Data/CourseDatabase.cs`, and run `sh sq.sh test`.
