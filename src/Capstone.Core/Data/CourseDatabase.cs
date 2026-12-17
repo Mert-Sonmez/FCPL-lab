@@ -9,17 +9,15 @@ using Microsoft.EntityFrameworkCore;
 using SharpQuest.Contracts;
 
 namespace Capstone.Core.Data;
-
+//kaydet ve oku kurs ve department kullanarak migration
 public sealed class CourseDatabase : IItemDatabase
 {
     private static readonly byte[] SqliteHeader = Encoding.ASCII.GetBytes("SQLite format 3\0");
     private readonly DbContextOptions<CapstoneDb> _options;
-
     private CourseDatabase(DbContextOptions<CapstoneDb> options)
     {
         _options = options;
     }
-
     public static CourseDatabase Open(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
@@ -52,7 +50,7 @@ public sealed class CourseDatabase : IItemDatabase
                 }
             }
         }
-
+    //dosya asla kalmaz kilitli
         var connectionString = new SqliteConnectionStringBuilder
         {
             DataSource = fullPath,
@@ -63,7 +61,7 @@ public sealed class CourseDatabase : IItemDatabase
         var options = new DbContextOptionsBuilder<CapstoneDb>()
             .UseSqlite(connectionString)
             .Options;
-
+        
         try
         {
             using var db = new CapstoneDb(options);
