@@ -100,3 +100,9 @@ The full rules are in the [course contract](https://github.com/x86bogdan/fcpl-20
 1. **Which classes changed:** I updated `Capstone.Core.csproj` and added `CourseRow.cs`, `CapstoneDb.cs`, `CapstoneDbFactory.cs`, `CourseDatabase.cs`, `Lab11Wiring.cs`, and the `InitialCreate` migration under `src/Capstone.Core/Data/Migrations/`.
 2. **What they do:** They persist courses and departments in a SQLite database using EF Core migrations with a one-to-many foreign key (`OnDelete(SetNull)`), so deleting a department keeps its courses in the store.
 3. **Where to see it working:** Inspect the generated schema and foreign key in `src/Capstone.Core/Data/Migrations/*_InitialCreate.cs`, see the store implementation in `src/Capstone.Core/Data/CourseDatabase.cs`, and run `sh sq.sh test`.
+
+### Lab 12 - Required Feature
+1. **Which classes changed:** I updated `Model.cs` and `src/Capstone.App/Program.cs`, and added `ReflectionDisplay.cs` (`ShowAttribute`, `ItemDescriber`), `CheckRunner.cs` (`CheckAttribute`, `CheckRunner`), `CourseChecks.cs`, and `Lab12Wiring.cs`.
+2. **What they do:** `[Show]` labels course properties so `ItemDescriber.Describe` can read any object's labelled values via reflection, and `CheckRunner` discovers and runs `[Check]` methods on fresh fixture instances with exception unwrapping and async `Task` awaiting.
+3. **Where to see it working:** Run `dotnet run --project src/Capstone.App -- --check` to see my runner execute `CourseChecks`, and `dotnet run --project src/Capstone.App -- --show CS101` to see the attribute-driven details output.
+
